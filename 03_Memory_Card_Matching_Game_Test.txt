@@ -1,0 +1,75 @@
+Build a memory card matching game as a static browser app using only HTML, CSS, and vanilla JavaScript.
+
+Goal:
+Create a playable "concentration" game where the player flips cards, finds matching pairs, and finishes the board. Prioritize correct game rules, responsive interaction, clean state management, and a small polished UI.
+
+Technical requirements:
+- Use only browser-native HTML, CSS, and JavaScript.
+- Do not use frameworks, external libraries, CDNs, npm packages, build tools, TypeScript, preprocessors, backend services, generated assets, image files, audio files, or font files.
+- The app must run by opening index.html directly in the latest version of Google Chrome.
+- Do not rely on internet access, server routes, or browser extensions.
+- Include a README with: how to run, rules, controls, and brief file/structure notes.
+
+Board setup:
+- 4x4 grid (16 cards, 8 pairs).
+- Each pair shares the same face value. Use emoji, letters, inline symbols, CSS shapes, or color blocks, but every face must be easy to distinguish.
+- Shuffle card positions on initial load and on every new game.
+- Cards must have stable face-down, face-up, matched, and disabled/waiting states.
+
+Gameplay:
+1. Flip
+   - Cards start face-down.
+   - Click or keyboard-activate a face-down card to reveal it.
+   - At most two cards may be face-up and unmatched at once.
+   - Ignore extra card input while a mismatch delay is active.
+
+2. Match
+   - If two revealed cards match, leave them face-up and visually locked.
+   - If they do not match, flip both back face-down after a short delay between 300 and 800 ms. Pick one value and use it consistently.
+   - Locked matched pairs cannot be flipped again.
+
+3. Moves
+   - Count one move for each pair of flips, meaning each attempt to match two cards counts as 1 move.
+   - Show the move count while playing.
+
+4. Win
+   - When all 8 pairs are matched, show a clear win message with total moves.
+   - Disable further card input after the win until a new game starts.
+
+5. New game
+   - A New Game button reshuffles the board, resets moves to 0, hides the win message, and returns all cards face-down.
+
+6. Best score
+   - Persist the lowest move count for a completed game in localStorage.
+   - Show "Best: N moves" or "No best yet" before the first win.
+   - Only update best when the player wins with fewer moves than the stored best, or on first win.
+
+UX expectations:
+- Face-down vs face-up vs matched states are obvious.
+- The board should feel responsive and not jump around during play.
+- Layout should be readable on desktop and usable on a narrow mobile viewport.
+- Add focus styles and keyboard activation for cards where practical.
+- Use simple animation or transition feedback for flips if it does not harm clarity.
+
+Code quality expectations:
+- Separate game state, shuffle/deck logic, storage, and rendering using plain JavaScript files or clear script sections.
+- Keep constants, such as grid size and mismatch delay, easy to find.
+- Use deterministic data structures for card state rather than deriving everything from DOM classes.
+- No dead UI: every visible control must work.
+
+Scope guidance:
+- Do NOT build multiplayer, accounts, leaderboards, timers, sound packs, or grid sizes beyond 4x4.
+- Do NOT add dependencies or tooling of any kind.
+
+Deliverables:
+- All source files needed to run the app in a browser.
+- README with run instructions.
+- Game works end-to-end without manual code edits.
+
+Before finishing, verify:
+- Board shuffles on load and on New Game.
+- Two-card flip limit and mismatch flip-back work.
+- Matched pairs stay revealed and win triggers at 8 pairs.
+- Move count and best score behave correctly.
+- Reloading preserves the best score but starts a playable new board.
+- No console errors appear during normal play.

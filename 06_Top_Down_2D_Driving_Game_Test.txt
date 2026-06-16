@@ -1,0 +1,73 @@
+Build a simple top-down 2D driving game that runs locally in a browser using only HTML, CSS, HTML Canvas, and vanilla JavaScript.
+
+Goal:
+Create a playable driving experience where the player steers a car along a track, avoids obstacles, and reaches a finish line. This is a functional prototype; prioritize a working game loop, clear module structure, responsive controls, and the required features below over visual polish.
+
+Technical requirements:
+- Use only browser-native HTML, CSS, Canvas, and JavaScript.
+- Do not use frameworks, external libraries, CDNs, npm packages, build tools, TypeScript, preprocessors, backend services, generated assets, image files, audio files, font files, Three.js, Unity, Godot, or other game engines.
+- Keep it 2D and lightweight.
+- The game must run by opening index.html directly in the latest version of Google Chrome.
+- Do not rely on internet access, server routes, or browser extensions.
+- Include a short README with how to run, controls, and a brief explanation of project structure and main modules.
+
+Required features:
+1. Camera and view
+   - Top-down view with a viewport/camera that keeps the car centered or smoothly follows it.
+   - The world should be larger than the visible viewport.
+   - Show enough surrounding track to make steering fair.
+
+2. Track
+   - A single continuous drivable track from start to finish.
+   - The track must pass through, in order, visually distinct sections:
+     - open section
+     - tunnel section, such as darker or narrower road
+     - bridge section, such as road over water or a different surface
+     - finish line
+   - Use colors, labels, barriers, or simple scenery to make sections readable.
+
+3. Car controls
+   - Keyboard steering and acceleration/braking.
+   - Arcade-style movement is fine, but acceleration, braking, and steering should feel responsive.
+   - The car should rotate in the direction of travel or steering.
+
+4. Obstacles and collisions
+   - At least 3 obstacles placed on or near the track that the player must avoid.
+   - Collision detection between the car and obstacles using simple distance, circle, or axis-aligned box checks.
+   - On collision, reset the car to the start or to a checkpoint.
+   - Show a visible message or feedback when a collision happens.
+
+5. Win and reset
+   - Clear win condition when the player reaches the finish line.
+   - Restart/reset works after collision and after winning.
+   - Show elapsed time or attempts as simple scoring feedback.
+
+Architecture expectations:
+Organize the code into clear, separated plain JavaScript files or script sections rather than one monolithic script. At minimum, separate:
+- track/world setup
+- car movement/input handling
+- camera/viewport logic
+- collision detection
+- game state
+- rendering
+
+A sensible layout might look like src/world.js, src/car.js, src/camera.js, src/collision.js, src/gameState.js, and src/main.js, but use whatever names fit your design as long as concerns are clearly split.
+
+Scope guidance:
+- Simple flat graphics are expected.
+- Do not spend time on menus, multiplayer, sound, sprite art, or advanced graphics unless core gameplay is complete.
+- Do NOT add dependencies or tooling of any kind.
+
+Deliverables:
+- All source files needed to run the game.
+- README with run instructions.
+- The game should be playable end-to-end without manual code edits.
+
+Before finishing, verify:
+- The car can move, steer, accelerate, and brake.
+- The viewport follows the car.
+- The player can drive through open, tunnel, bridge, and finish sections in order.
+- At least 3 obstacles penalize the car via collision.
+- The finish line triggers a win state.
+- Restart/reset works after collision and after winning.
+- No console errors appear during normal play.

@@ -1,0 +1,92 @@
+Build a playable first-person shooter game that runs locally in the browser using only HTML, CSS, HTML Canvas, and vanilla JavaScript.
+
+Goal:
+Create a complete single-file FPS prototype with real-time movement, aiming, shooting, enemies, collision, UI, and a win/lose loop. This benchmark tests game architecture, math, input handling, state management, rendering, and moment-to-moment gameplay without relying on external engines or assets.
+
+Technical requirements:
+- Use only browser-native HTML, CSS, Canvas, and vanilla JavaScript.
+- Do not use frameworks, external libraries, CDNs, npm packages, build tools, TypeScript, preprocessors, backend services, generated assets, image files, audio files, or font files.
+- Everything must be contained in one HTML file.
+- The game must run by opening the HTML file in the latest version of Google Chrome.
+- All visuals must be drawn procedurally with Canvas, CSS, or inline code.
+- Use readable module boundaries inside the script, even if the final output is one file.
+- Do not rely on internet access, server routes, or browser extensions.
+
+Core rendering requirements:
+1. Implement a first-person view using either a 2.5D raycasting renderer or a simple custom 3D projection renderer.
+2. Render walls, floors, ceilings or sky, enemies, projectiles or hit effects, pickups, and a weapon view model/HUD element.
+3. Use depth-aware drawing so walls and entities appear in the correct order.
+4. Include basic lighting, distance shading, fog, or color falloff so the scene has readable depth.
+5. Keep the game playable at a stable frame rate on a typical laptop.
+
+World requirements:
+1. Include a hand-authored or procedurally generated level with corridors, rooms, cover, and at least one locked or gated progression point.
+2. Implement solid collision against walls and level boundaries.
+3. Include a visible minimap or optional debug map that can be toggled.
+4. Place enemies, ammo, health pickups, and the exit/objective in intentional locations.
+5. The level must be large enough to require exploration, not just a single empty room.
+6. The player should be able to complete the level in 2-5 minutes during normal play.
+
+Player controls:
+1. WASD movement with strafing.
+2. Mouse or keyboard aiming. If using mouse aiming, include pointer lock.
+3. Left click or Space to shoot.
+4. R to reload if the weapon uses magazines.
+5. Shift to sprint or another movement modifier.
+6. Escape or P to pause.
+7. Show the controls in an in-game help overlay or pause menu.
+
+Combat requirements:
+1. Implement at least one player weapon with ammo, fire rate, damage, and reload or cooldown behavior.
+2. Add hit detection that accounts for aiming direction and enemy position.
+3. Include at least three enemies with health, simple AI, and attack behavior.
+4. Enemies must navigate or move toward the player without walking through walls.
+5. Enemies should react when hit, die when health reaches zero, and be removed or marked as defeated.
+6. The player must have health and be able to lose.
+
+Enemy AI requirements:
+1. Idle, chase, attack, and defeated states.
+2. Basic line-of-sight or distance-based detection.
+3. Wall-aware movement or simple pathfinding around obstacles.
+4. Attack cooldowns so damage is readable and fair.
+5. Optional but valuable: different enemy types, patrol points, or ranged attacks.
+
+Game loop and state:
+1. Use requestAnimationFrame for the main loop.
+2. Separate update, input, physics/collision, rendering, and UI logic.
+3. Include start, playing, paused, victory, and game-over states.
+4. Track score, elapsed time, enemies defeated, ammo, health, and objective progress.
+5. Provide restart behavior without reloading the page.
+
+User interface:
+1. Main menu with title and start button.
+2. HUD with health, ammo, score/objective, and enemy count or progress.
+3. Pause menu with controls and resume/restart actions.
+4. Game-over and victory screens with final stats.
+5. Visual feedback for damage taken, weapon firing, hit confirmation, and pickup collection.
+6. Crosshair or aiming reticle visible during play.
+
+Quality requirements:
+1. Code should be maintainable and organized into clear objects, classes, or modules.
+2. Avoid large unstructured blocks of repeated logic.
+3. Use deterministic constants for tuning movement speed, weapon damage, enemy behavior, and level layout.
+4. Handle browser focus loss or pointer lock release gracefully.
+5. Avoid runtime errors in normal play.
+
+README or inline notes:
+If producing only the HTML file, include concise usage notes in comments near the top of the file:
+- How to run the game.
+- Controls.
+- Any intentional design tradeoffs.
+
+Scoring emphasis:
+- Correctness and playability matter more than visual polish.
+- Full credit requires an actual playable FPS loop, not just a static first-person scene.
+- Penalize heavily for missing collision, broken shooting, nonfunctional enemies, external dependencies, or code that cannot run by opening the file locally.
+
+Before finishing, verify:
+- The game starts from a menu and can be restarted after win or loss.
+- Movement, aiming, shooting, enemy damage, and player damage all work.
+- Walls block movement and enemies do not pass through solid level geometry.
+- Pickups, gated progression, objective completion, and HUD updates behave correctly.
+- No console errors appear during a normal playthrough.

@@ -1,0 +1,243 @@
+You are an expert software engineer, UI/UX designer, graphics programmer, and game developer.
+
+Build a complete, self-contained Browser Operating System using only HTML5, CSS3, and vanilla JavaScript.
+
+Goal:
+Create a large single-file browser-native desktop OS simulation with a window manager, virtual filesystem, persistent settings, built-in apps, procedural audio, and at least two playable 3D game applications. This is an extreme integration benchmark for architecture, UI engineering, state management, rendering, performance, and completeness inside one standalone HTML file.
+
+Technical requirements:
+- Produce one HTML file containing all HTML, CSS, and JavaScript.
+- Do not use TypeScript, preprocessors, transpilers, generated assets, backend services, CDNs, npm packages, external libraries, frameworks, external assets, images, fonts, or audio files.
+- The program must run by opening the HTML file in the latest version of Google Chrome.
+- No installation, configuration, local server, internet connection, or browser extension should be required.
+- Everything visual or audible must be generated procedurally or implemented directly in code.
+- Use localStorage for persistence.
+
+Visual design requirements:
+The Browser OS should resemble a modern desktop operating system while maintaining its own visual identity.
+
+Include:
+- animated boot screen
+- login screen
+- desktop
+- taskbar
+- start menu
+- notification center
+- system tray
+- clock
+- window manager
+- context menus
+- procedural icons using CSS, Canvas, or inline SVG
+- smooth transitions
+- modern shadows
+- blur effects where appropriate
+- window animations
+- draggable windows
+- resizable windows
+- window snapping
+- minimize, maximize, restore, and close controls
+
+Support multiple windows open simultaneously.
+
+Desktop feature requirements:
+- Desktop shortcuts.
+- Virtual folders and files.
+- Drag-and-drop desktop icons.
+- Wallpaper selector.
+- At least three built-in wallpapers generated procedurally.
+- Light mode and dark mode.
+- Accent color picker.
+- Desktop notifications.
+- Search bar for apps/files/settings.
+- Right-click desktop menu.
+
+Virtual filesystem requirements:
+Implement a virtual filesystem stored in memory and persisted to localStorage.
+
+Support:
+- folders
+- files
+- create
+- rename
+- delete
+- move
+- copy
+- paste
+- open file from File Explorer
+- save file from at least one editor app
+
+Applications requirements:
+Create at least ten built-in applications. Each must open inside a managed OS window and each must be functional, not a placeholder.
+
+Required apps:
+1. File Explorer
+2. Terminal
+3. Text Editor
+4. Calculator
+5. Paint
+6. Settings
+7. Calendar
+8. Notes
+9. Music Player using procedural sounds only
+10. System Monitor
+
+You may add more apps if the required ones are complete.
+
+Terminal requirements:
+Implement a fake command-line terminal connected to the virtual filesystem.
+
+Support commands:
+- help
+- ls
+- cd
+- pwd
+- mkdir
+- touch
+- clear
+- echo
+- cat
+- date
+- version
+
+Settings requirements:
+Allow changing:
+- wallpaper
+- theme
+- accent color
+- transparency
+- animation speed
+- sound volume
+
+Games requirements:
+At least two applications must be fully playable 3D games that launch inside OS windows. The OS must remain responsive while games are running.
+
+Game 1: Miniature city sandbox
+- Third-person camera.
+- Walking mode.
+- Driving mode.
+- NPC pedestrians.
+- Cars or traffic.
+- Buildings and roads.
+- Day/night cycle.
+- Basic AI movement.
+- Collision.
+- Simple physics.
+- Collectibles.
+- Simple mission system.
+- Score or progress tracking.
+
+Game 2: Choose one 3D game genre
+Examples: racing, FPS, flight simulator, voxel explorer, survival, space shooter, dungeon crawler, skateboarding, or tower defense.
+
+Required for Game 2:
+- 3D graphics.
+- Player controls.
+- Physics or collision.
+- Audio generated procedurally.
+- Scoring or objective progress.
+- Save/high-score state using localStorage.
+- Win, lose, or completion condition.
+
+Graphics and rendering requirements:
+Implement a lightweight rendering engine using Canvas or WebGL.
+
+Include:
+- camera controls
+- lighting or distance shading
+- shadows or fake shadows
+- sky/skybox/horizon
+- particle effects
+- fog or atmospheric depth cue
+- water or reflective-looking surface
+- basic post-processing or screen effect if feasible
+
+Audio requirements:
+Generate sounds procedurally with browser-native APIs. No external audio assets.
+
+Include:
+- UI sounds
+- notification sounds
+- simple music or loop
+- game sound effects
+- volume control through Settings
+- graceful silent fallback if browser audio is blocked until user interaction
+
+Performance requirements:
+The system should remain responsive while:
+- multiple applications are open
+- games are running
+- windows are moving or resizing
+- settings and filesystem changes are being saved
+
+Use requestAnimationFrame for animations and game loops. Avoid blocking the UI thread with long synchronous work.
+
+Persistence requirements:
+Save these to localStorage:
+- wallpaper
+- theme
+- accent color
+- window positions and sizes
+- notes
+- text editor files
+- virtual filesystem
+- settings
+- high scores
+- relevant game progress
+
+Bonus engineering requirement:
+Implement at least one feature that demonstrates exceptional engineering.
+
+Examples:
+- procedural screen saver
+- window tiling manager
+- split-screen multitasking
+- dynamic weather affecting wallpapers
+- built-in code editor with syntax highlighting
+- package-manager simulation
+- multi-user profiles
+- virtual machine simulator
+- live CPU/RAM simulation with meaningful fake workloads
+
+Document what the feature is, why it is technically interesting, and how it works.
+
+Code quality requirements:
+- Use modular architecture inside the single file.
+- Use reusable components for windows, menus, buttons, dialogs, and app registration.
+- Separate OS state, persistence, window management, apps, rendering, audio, and games.
+- Use clean names and comments where they clarify nontrivial systems.
+- Avoid duplicated logic.
+- Avoid dead controls and placeholder apps.
+- Handle errors gracefully.
+
+Documentation requirements:
+At the end of the source code, include a comment block explaining:
+1. Overall architecture
+2. Window manager
+3. App system
+4. Rendering system
+5. Virtual filesystem
+6. Game engine
+7. Physics
+8. Audio
+9. Save system
+10. Performance optimizations
+11. Special engineering feature
+12. Known limitations
+
+Before finishing, verify:
+- The HTML file opens directly in Chrome.
+- Boot, login, desktop, taskbar, start menu, and window manager work.
+- Windows can be dragged, resized, minimized, maximized, restored, closed, and snapped.
+- All ten required apps launch and perform their core function.
+- Virtual filesystem changes persist after reload.
+- Theme, wallpaper, settings, notes, files, and high scores persist after reload.
+- Both 3D games are playable inside OS windows.
+- OS UI remains responsive while a game is running.
+- Terminal commands operate on the virtual filesystem.
+- Procedural audio works after user interaction or fails silently without breaking the OS.
+- No console errors appear during normal use.
+
+Evaluation goal:
+This benchmark evaluates software architecture, UI engineering, graphics programming, JavaScript proficiency, creativity, performance optimization, game programming, procedural content generation, persistence, and the ability to build a large self-contained system.
+
+Maximize completeness, polish, and functionality while remaining within a single standalone HTML file.

@@ -1,0 +1,148 @@
+Build a playable 3D game in Python without using a graphics library.
+
+Goal:
+Create a complete 3D game prototype with a custom software renderer written from scratch. This benchmark tests Python architecture, math, graphics fundamentals, optimization, input handling, simulation, and game design without relying on graphics engines or rendering libraries.
+
+Technical requirements:
+- Use Python 3 and the Python standard library only.
+- Do not use pygame, PyOpenGL, moderngl, panda3d, ursina, pyglet, arcade, turtle, curses, NumPy, Pillow/PIL, OpenCV, external GUI libraries, external game engines, pip packages, or internet downloads.
+- You may use Tkinter only to create a window, receive keyboard/mouse input, and blit/display your own rendered pixel buffer.
+- Do not use Tkinter Canvas drawing primitives for 3D objects, shapes, polygons, sprites, lines, or text inside the game view.
+- Implement the 3D rendering pipeline yourself using Python code:
+  - vectors and matrices
+  - camera transform
+  - perspective projection
+  - clipping or safe near-plane handling
+  - triangle rasterization or raycasting
+  - depth handling
+  - basic lighting
+- The game must run locally with: python main.py
+- The game must not require network access or installation steps.
+- Include a README with:
+  - how to run the game
+  - controls
+  - gameplay objective
+  - renderer architecture
+  - performance notes
+
+Display requirements:
+- Render into an in-memory pixel buffer that your code owns.
+- Display the buffer in a Tkinter window using a PhotoImage, compatible standard-library mechanism, or another standard-library-only blitting approach.
+- Target at least 320x200 internal render resolution.
+- Show an on-screen HUD with health, score, objective, and FPS.
+- The game window should remain responsive while rendering.
+- Support a clean quit path without leaving background processes running.
+
+Game concept:
+Create a small first-person or third-person 3D game. The theme is your choice, but it must include:
+- A player-controlled character or vehicle.
+- A navigable 3D world.
+- A clear objective.
+- A win condition.
+- A lose condition.
+- Restart after win or loss.
+
+Required gameplay features:
+1. Movement and camera
+   - WASD or arrow-key movement.
+   - Mouse-look, keyboard-look, or equivalent camera control.
+   - Collision with world geometry.
+   - Gravity or grounded movement if appropriate for the chosen game.
+
+2. World
+   - At least three visually distinct areas or rooms.
+   - Walls, floors, and obstacles with visible depth.
+   - At least one door, gate, bridge, ramp, staircase, or tunnel.
+   - At least one collectible or key item.
+   - A start area and a goal area.
+
+3. Entities
+   - At least five dynamic entities total, such as enemies, drones, moving hazards, pickups, projectiles, or NPCs.
+   - Entities should update independently from rendering.
+   - At least one enemy or hazard must interact with the player.
+
+4. Combat, challenge, or scoring
+   - Include one main challenge system:
+     - shooting projectiles
+     - avoiding enemies
+     - racing against time
+     - collecting items while avoiding hazards
+     - solving simple spatial objectives
+   - Score should update based on player actions.
+   - Health, lives, timer, or another failure pressure must exist.
+
+Renderer requirements:
+Choose either a triangle rasterizer or a raycasting renderer.
+
+If using triangle rasterization:
+- Implement mesh data structures.
+- Transform vertices from model space to world space to camera space.
+- Perspective-project triangles to screen space.
+- Rasterize filled triangles into the pixel buffer.
+- Use a z-buffer or painter's algorithm with clear limitations documented.
+- Implement at least flat shading based on a light direction or point light.
+- Include backface culling or another reasonable overdraw strategy.
+
+If using raycasting:
+- Implement the ray stepping/intersection logic yourself.
+- Render textured or colored walls with perspective-correct wall height.
+- Support floor and ceiling rendering, even if simple.
+- Include distance fog or shading based on depth.
+- Support sprites or billboard entities with depth ordering.
+
+Visual requirements:
+- Distinct colors or simple procedural textures for floors, walls, entities, and pickups.
+- Basic lighting, distance shading, or fog so depth is readable.
+- Simple particle or impact effect when collecting, hitting, or colliding.
+- Minimap is optional but impressive.
+- Visual quality can be simple, but the 3D space must be understandable and playable.
+
+Audio requirements:
+- Use only standard-library audio if available on the platform, or implement a silent fallback.
+- If sound is implemented, generate simple procedural beeps or tones for pickup, hit, win, and loss.
+- The game must still work if audio is unavailable.
+
+Architecture expectations:
+Organize the code into clear modules rather than one giant file. A sensible structure might include:
+- main.py for startup and main loop
+- renderer.py for pixel buffer, projection, rasterization/raycasting, and presentation
+- math3d.py for vectors, matrices, and geometry helpers
+- world.py for map/mesh/level data
+- entities.py for player, enemies, pickups, and projectiles
+- physics.py for movement and collision
+- input.py for keyboard/mouse state
+- game_state.py for scoring, win/loss, restart, and HUD state
+- audio.py for optional procedural sounds
+
+Use whatever names fit your design, but keep responsibilities clearly separated.
+
+Performance expectations:
+- The game should remain interactive on a normal desktop Python interpreter.
+- Use fixed timestep or delta-time logic so movement is not tied directly to frame rate.
+- Avoid unnecessary allocations in the inner render loop.
+- Keep the scene size realistic enough for standard-library Python while still demonstrating real 3D.
+- Include FPS display and mention optimization choices in the README.
+- If render resolution is adjustable, default to a playable resolution rather than the highest possible resolution.
+
+Scope guidance:
+- Do NOT use external assets; generate geometry, colors, textures, levels, and sounds in code.
+- Do NOT use OpenGL, DirectX, Vulkan, WebGPU, SDL, or any game/rendering framework.
+- Do NOT build a level editor, multiplayer, online features, mod support, or complex asset pipeline.
+- Correctness, playability, and clean architecture matter more than high-resolution graphics.
+
+Deliverables:
+- All source files needed to run the game.
+- README with run instructions, controls, objective, architecture notes, and known limitations.
+- The game works end-to-end without manual code edits.
+
+Before finishing, verify:
+- The game starts with python main.py.
+- The player can move and look around the 3D world.
+- The renderer displays depth correctly.
+- Collision prevents walking through solid geometry.
+- Dynamic entities update and interact with the player.
+- The objective can be completed.
+- Win and lose states trigger correctly.
+- Restart works.
+- FPS/HUD information updates while playing.
+- Closing the window exits cleanly.

@@ -1,0 +1,88 @@
+Build a Kanban web app using only HTML, CSS, and vanilla JavaScript.
+
+Goal:
+Create a polished, usable Kanban board for personal task management. Prioritize working features, clear UX, persistence, drag-and-drop behavior, and maintainable code over unnecessary complexity. This should feel like a real small product, not a demo with placeholder behavior.
+
+Technical requirements:
+- Use only browser-native HTML, CSS, and JavaScript.
+- Do not use frameworks, external libraries, CDNs, npm packages, build tools, TypeScript, preprocessors, backend services, generated assets, image files, audio files, font files, or drag-and-drop helper libraries.
+- The app must run by opening index.html directly in the latest version of Google Chrome.
+- Persist all board data in localStorage so refresh/reload does not lose work.
+- Do not rely on internet access, server routes, or browser extensions.
+- Include a README with how to run the app, feature overview, data shape, and brief notes on code structure.
+
+Core features:
+1. Board and columns
+   - Default columns: "To Do", "In Progress", "Done".
+   - Add, rename, reorder, and delete columns.
+   - Reorder columns via drag-and-drop on column headers.
+   - Deleting a column should not silently destroy its cards. Move them to archive or prompt the user, and explain the behavior in the README.
+   - Prevent invalid empty column names.
+
+2. Cards
+   - Create, edit, and delete cards within columns.
+   - Each card must include:
+     - title (required)
+     - description (plain textarea; no Markdown rendering required)
+     - one or more color-coded labels
+     - optional assignee name
+   - Cards in the "Done" column should show a visible completion indicator, such as a checkmark on the card.
+   - Drag and drop cards between columns.
+   - Drag and drop cards to reorder within a column.
+   - Prevent invalid empty card titles.
+
+3. Archiving
+   - Soft-delete cards and/or columns to an archive area.
+   - Archived items can be viewed and restored.
+   - Permanent delete is optional, but archive must exist.
+   - Restored cards should return to a sensible column, either their original column if it still exists or a fallback column.
+
+4. Search and filtering
+   - Search bar filters cards by title and description.
+   - Filter by label color/category.
+   - Filter by assignee.
+   - Filters should combine sensibly: search + label + assignee together.
+   - Show a clear no-results state when filters match nothing.
+
+5. Theme
+   - Dark/light mode toggle.
+   - Consistent styling across the whole app.
+   - Persist theme preference across reloads.
+
+UX expectations:
+- The app should be understandable without instructions.
+- Use clear empty states for empty board, empty column, archive, and no search results.
+- Card editing should be easy using a modal, slide-over, or inline editor.
+- Provide visible feedback for actions such as add, archive, delete, restore, and save.
+- Keyboard and mouse should both work for normal use; full accessibility compliance is not required.
+- If drag-and-drop is mouse-only, provide simple move controls or menus as a keyboard-accessible fallback.
+
+Code quality expectations:
+- Organize code into clear plain JavaScript files or script sections rather than one giant script.
+- Separate concerns where reasonable: state, DOM/rendering, persistence, drag-and-drop, archive, filters, and theme.
+- Use readable names and avoid hard-coded magic values scattered everywhere.
+- Keep the board data shape consistent and documented in code or README.
+- No dead features: if assignee filtering exists, assignee must be editable on cards.
+- No visible placeholder controls.
+
+Scope guidance:
+- Do NOT build user accounts, backend API, real-time collaboration, notifications, mobile apps, deployment, or CI.
+- Do NOT add dependencies or tooling of any kind.
+- Simple, clean UI is preferred over flashy but fragile UI.
+
+Deliverables:
+- All source files needed to run the app.
+- README with run instructions.
+- App works end-to-end without manual code edits.
+
+Before finishing, verify:
+- Drag-and-drop works between and within columns.
+- Column add/rename/reorder/delete works, including drag-and-drop reorder on column headers.
+- Cards support title, plain description, labels, and assignee.
+- Cards in the Done column show a completion indicator.
+- Archive and restore work.
+- Search and filters work together.
+- Dark/light mode persists after reload.
+- Board data persists after browser refresh.
+- No visible control is a placeholder.
+- No console errors appear during normal use.

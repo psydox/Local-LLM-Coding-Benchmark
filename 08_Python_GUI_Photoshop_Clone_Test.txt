@@ -1,0 +1,141 @@
+Build a desktop Photoshop-style image editor using Python.
+
+Goal:
+Create a functional GUI-based image editing application that can load, edit, draw on, transform, and save raster images. This is an ultimate Python GUI benchmark: prioritize correct image data handling, tool architecture, undo/redo reliability, and a polished workflow over superficial visuals.
+
+Technical requirements:
+- Use Python 3 and the Python standard library only.
+- Use Tkinter for the desktop GUI.
+- Do not use Pillow/PIL, OpenCV, NumPy, PyQt, PySide, Kivy, pygame, Dear PyGui, external image libraries, external GUI frameworks, pip packages, or internet downloads.
+- Implement your own raster image model using Python data structures such as lists, arrays, bytearrays, or memoryviews.
+- The application must run locally with: python main.py
+- The app must not require network access or installation steps.
+- Include a README with:
+  - how to run the app
+  - supported file formats
+  - feature overview
+  - architecture notes
+  - known limitations
+
+File format requirements:
+- Support creating a new blank image with configurable width, height, and background color.
+- Support opening and saving at least one plain, documented raster format that you implement yourself:
+  - PPM P3 or P6 is acceptable
+  - PGM is acceptable as an additional format
+  - BMP is optional but impressive
+- If you choose PPM/PGM, parsing must handle comments and whitespace correctly.
+- Export should preserve the edited pixel data accurately.
+
+Core UI requirements:
+1. Main workspace
+   - Menu bar with File, Edit, Image, Layer or Canvas, View, and Help menus.
+   - Toolbar with drawing and editing tools.
+   - Central canvas showing the current image.
+   - Scrollable workspace for images larger than the viewport.
+   - Zoom controls with at least 25%, 50%, 100%, 200%, and fit-to-window.
+   - Status bar showing cursor position, image size, zoom level, active tool, and current color.
+
+2. Drawing tools
+   - Pencil tool with 1-pixel precision.
+   - Brush tool with adjustable size.
+   - Eraser tool with adjustable size.
+   - Line tool.
+   - Rectangle tool with outline/fill options.
+   - Ellipse tool with outline/fill options.
+   - Fill bucket tool.
+   - Eyedropper tool.
+   - Color picker for foreground and background colors.
+
+3. Selection tools
+   - Rectangular selection.
+   - Move selected pixels.
+   - Copy, cut, paste selection.
+   - Clear selection.
+   - Selection outline should be visible.
+   - Editing tools should affect only the selected region when a selection is active.
+
+4. Image operations
+   - Crop to selection.
+   - Resize canvas.
+   - Scale image using nearest-neighbor interpolation.
+   - Rotate 90 degrees clockwise and counterclockwise.
+   - Flip horizontal and vertical.
+   - Convert to grayscale.
+   - Invert colors.
+   - Adjust brightness and contrast.
+   - Simple blur filter implemented manually.
+   - Simple sharpen filter implemented manually.
+
+5. Layers
+   - Implement at least three layers.
+   - Add, duplicate, rename, reorder, hide/show, and delete layers.
+   - Each layer should have its own pixel buffer and visibility flag.
+   - Composite visible layers into the displayed image.
+   - Support opacity per layer.
+   - Flatten image before saving when the selected file format does not support layers.
+
+6. Undo and redo
+   - Support undo and redo for drawing, filters, transformations, layer changes, and selection operations.
+   - Use snapshots, command objects, or another clear history design.
+   - Limit history size to avoid unbounded memory use.
+   - Undo/redo should update the canvas, status bar, and layer panel correctly.
+
+7. Project persistence
+- Support saving and loading a custom project format, such as JSON plus encoded pixel data, so layers and metadata can be restored.
+- Use a clear file extension for the custom project format, such as .rasterproj or .json.
+   - The project format should preserve:
+     - canvas size
+     - layers
+     - layer names
+     - visibility
+     - opacity
+     - active layer
+   - Document the project format in the README.
+
+UX expectations:
+- The app should feel like a small but real editor, not a disconnected collection of buttons.
+- Tools should show visible feedback while drawing or selecting.
+- Invalid actions should show clear messages instead of crashing.
+- The user should be able to discover normal workflows without reading the README.
+- Keyboard shortcuts should exist for common actions: new, open, save, undo, redo, copy, paste, zoom in, zoom out.
+- The canvas should not become unusable after repeated zooming, editing, undoing, or resizing.
+- Long operations should show a busy cursor, status text, or another visible indication.
+
+Architecture expectations:
+Organize the code into clear modules rather than one giant file. A sensible structure might include:
+- main.py for application startup
+- ui.py for menus, layout, panels, and event wiring
+- document.py for image/layer/project state
+- raster.py for pixel buffers and compositing
+- tools.py for drawing and selection tools
+- filters.py for image operations
+- history.py for undo/redo
+- formats.py for PPM/PGM/custom project loading and saving
+
+Use whatever names fit your design, but the responsibilities should be clearly separated.
+
+Performance expectations:
+- Drawing with common brush sizes should feel responsive on a 512x512 image.
+- Filters should complete in reasonable time on a 512x512 image.
+- Avoid full redraws when a smaller dirty region is practical, but correctness matters more than micro-optimization.
+- Do not freeze the GUI indefinitely during image operations.
+
+Scope guidance:
+- Do NOT build AI tools, cloud sync, plugins, vector layers, text rendering, camera import, or professional color management.
+- Do NOT use external dependencies to handle image loading, filtering, compositing, or UI widgets.
+- Simple icons drawn with text, Tkinter primitives, or built-in symbols are fine.
+
+Deliverables:
+- All source files needed to run the application.
+- README with run instructions and architecture notes.
+- The app works end-to-end without manual code edits.
+
+Before finishing, verify:
+- New, open, save, and custom project save/load work.
+- Drawing tools modify the active layer correctly.
+- Selection, copy/cut/paste, and crop work.
+- Layers composite correctly with visibility and opacity.
+- Undo and redo work across drawing, layer, filter, and transform actions.
+- Zooming and scrolling remain usable.
+- At least one exported raster file can be reopened and matches the edited image.
+- Invalid files, invalid dimensions, and unsupported actions show user-friendly errors instead of tracebacks.

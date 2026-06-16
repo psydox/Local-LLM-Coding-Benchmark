@@ -1,0 +1,78 @@
+Build a personal expense tracker as a static browser app using only HTML, CSS, and vanilla JavaScript.
+
+Goal:
+Create a small but complete expense tracker someone could use daily. Prioritize working CRUD features, persistence, clear filtering, and a practical UI over visual flair.
+
+Technical requirements:
+- Use only browser-native HTML, CSS, and JavaScript.
+- Do not use frameworks, external libraries, CDNs, npm packages, build tools, TypeScript, preprocessors, backend services, generated assets, image files, audio files, or font files.
+- The app must run by opening index.html directly in the latest version of Google Chrome.
+- Persist all expenses in localStorage so refresh does not lose data.
+- Do not rely on internet access, server routes, or browser extensions.
+- Include a README with how to run, feature list, data shape, and brief file/structure notes.
+
+Core features:
+1. Add expense
+   - Fields: amount, category, date, and note.
+   - Amount is required and must be a positive number greater than 0.
+   - Category is required and chosen from a fixed list you define.
+   - Date is required and defaults to today.
+   - Note is optional short text.
+   - Trim text input and show visible validation feedback for invalid data.
+
+2. List expenses
+   - Show expenses newest-first, or document a clear alternative in the README.
+   - Each row shows amount, category, date, and note, using "-" if note is empty.
+   - Include stable edit and delete controls for each row.
+
+3. Edit and delete
+   - Edit any expense in place, in a modal, or in a dedicated form.
+   - Preserve the expense ID while editing so localStorage updates do not duplicate rows.
+   - Delete with confirmation using browser confirm or a custom dialog.
+
+4. Summary
+   - Display total spent.
+   - Display per-category totals.
+   - Summary values update immediately when expenses are added, edited, deleted, or filtered.
+
+5. Filters
+   - Filter the list by category using a dropdown, segmented control, or buttons.
+   - Filter by date range using from/to inputs.
+   - Filters combine: category + date range apply together.
+   - Active filters should be visible and easy to clear.
+
+6. Theme
+   - Dark/light mode toggle.
+   - Persist theme choice across reloads.
+   - Keep styling consistent across the full app.
+
+UX expectations:
+- Clear empty state when no expenses exist.
+- Clear no-results state when filters hide all expenses.
+- Currency formatting for amounts; symbol or label is fine, but be consistent.
+- Layout should be readable on desktop and usable on a narrow mobile viewport.
+- Every visible control must do something useful.
+
+Code quality expectations:
+- Split logic across multiple JS files or clear sections, such as storage, state, render, validation, and filters.
+- Keep the expense data shape consistent and documented in code or README.
+- Avoid hard-coded duplicated category logic scattered across the app.
+- No dead UI or placeholder controls.
+
+Scope guidance:
+- Do NOT build user accounts, backend API, chart libraries, CSV export, receipt scanning, or multi-currency conversion.
+- Do NOT add dependencies or tooling of any kind.
+
+Deliverables:
+- All source files needed to run the app.
+- README with run instructions.
+- App works end-to-end without manual code edits.
+
+Before finishing, verify:
+- Add, edit, delete, and list expenses work.
+- Summary and category totals update correctly.
+- Category and date-range filters work together.
+- Clearing filters returns the full list.
+- Invalid input shows feedback.
+- Data and theme survive browser refresh.
+- No console errors appear during normal use.

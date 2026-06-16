@@ -1,0 +1,77 @@
+Build a playable Breakout-style game that runs locally in the browser using only HTML, CSS, HTML Canvas, and vanilla JavaScript.
+
+Goal:
+Create classic brick-breaker gameplay with a clear game loop and separated modules. Prioritize a working game loop, readable module boundaries, correct collision/state handling, and a satisfying restart flow over visual polish.
+
+Technical requirements:
+- Use only browser-native HTML, CSS, Canvas, and JavaScript.
+- Do not use frameworks, external libraries, CDNs, npm packages, build tools, TypeScript, preprocessors, backend services, generated assets, image files, audio files, or font files.
+- The game must run by opening index.html directly in the latest version of Google Chrome.
+- Do not rely on internet access, server routes, or browser extensions.
+- Include a README with how to run, controls, and a module layout explanation.
+
+Required gameplay:
+1. Paddle
+   - Paddle sits near the bottom of the canvas.
+   - Move it with keyboard controls: arrow keys, A/D, or both.
+   - Paddle hit position should influence the ball angle so play is controllable.
+
+2. Ball
+   - Ball starts on the paddle, from a start screen, or after an explicit launch input.
+   - Ball bounces off walls, paddle, and bricks.
+   - Ball should not pass through bricks or paddle at normal speed.
+
+3. Bricks
+   - Include at least 3 rows x 6 columns of destroyable bricks.
+   - Each brick should disappear or visibly change when destroyed.
+   - Different row colors, brick health, or simple effects are optional.
+
+4. Lives and score
+   - Player starts with 3 lives.
+   - Losing the ball below the paddle costs one life and resets ball/paddle.
+   - At 0 lives, show game over and stop active play.
+   - Award points per brick destroyed and show score on screen.
+
+5. Win and restart
+   - Clearing all bricks shows a win message and stops or freezes play.
+   - A key or button can start from the menu and restart after game over or win.
+
+Architecture expectations:
+Split code into clear plain JavaScript modules/files or clearly separated script sections, not one tangled script. At minimum separate:
+- game state (score, lives, playing, won, lost)
+- input and paddle movement
+- ball physics and wall bounce
+- brick grid and collision
+- rendering
+- main bootstrap/game loop
+
+Example layout: src/state.js, src/input.js, src/ball.js, src/bricks.js, src/render.js, src/main.js. Names are flexible if responsibilities are obvious.
+
+Collision requirements:
+- Axis-aligned bounding box or circle-vs-rect checks are fine.
+- Resolve collisions so the ball exits the colliding object instead of sticking inside it.
+- Use consistent rules for paddle, wall, and brick bounce direction.
+
+UX expectations:
+- HUD shows score, lives, and game state.
+- Controls are visible in the game or README.
+- Fixed canvas size, such as 800x600, is fine, but the page should center it cleanly.
+- The game should feel responsive on a normal desktop browser.
+
+Scope guidance:
+- Simple flat graphics are expected.
+- Do NOT add sound, a level editor, mobile touch controls, particle effects, or power-ups unless core gameplay is complete.
+- Do NOT add dependencies or tooling of any kind.
+
+Deliverables:
+- All source files needed to run the game.
+- README with run instructions.
+- Playable without manual code edits.
+
+Before finishing, verify:
+- Paddle moves, ball bounces, and bricks break.
+- Score increases and lives decrease when the ball is lost.
+- Win triggers when all bricks are gone.
+- Game over triggers at 0 lives.
+- Can restart after win or game over.
+- No console errors appear during normal play.
